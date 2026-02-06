@@ -397,7 +397,7 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
     }
 
     /**
-     * Handles the confirm order form for iDEAL+in3 payment method
+     * Handles the confirm order form for in3 payment method
      */
     public function in3() {
         $data = $this->paymentMethodBase('IN3');
@@ -432,7 +432,7 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
     }
 
     /**
-     * Handles the confirm order form for iDEAL payment method
+     * Handles the confirm order form for iDEAL | Wero payment method
      */
     public function ideal() {
         $data = $this->paymentMethodBase('IDEAL');
