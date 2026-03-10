@@ -4,6 +4,8 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
 
     const ROUTE = 'extension/payment/multisafepay';
 
+    private $cached_gateways = null;
+
     public function __construct($registry) {
         parent::__construct($registry);
         $this->registry->set('multisafepay_version_control', new Multisafepayversioncontrol($registry));
@@ -768,6 +770,168 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
         }
     }
 
+    /**
+     * Resolves callback gateway details, including wallet + instrument display when available.
+     *
+     * @param MultiSafepay\Api\Transactions\TransactionResponse $transaction
+     *
+     * @return bool|array
+     */
+    private function getCallbackGatewayDetails($transaction) {
+        $payment_details = $transaction->getPaymentDetails();
+        $gateway_id = $payment_details->getType();
+        $gateway_details = $this->getGatewayDetailsByIdentifier($gateway_id);
+
+        if (!$gateway_details) {
+        	return false;
+        }
+
+        $wallet_id = (string)$payment_details->get('wallet');
+
+        // Some callback contexts may not expose wallet in the normalized object.
+        if ($wallet_id === '' && method_exists($transaction, 'getRawData')) {
+        	$raw_data = (string)$transaction->getRawData();
+        	if ($raw_data !== '') {
+        		$decoded = json_decode($raw_data, true);
+        		if (is_array($decoded) && isset($decoded['payment_details']['wallet'])) {
+        			$wallet_id = (string)$decoded['payment_details']['wallet'];
+        		}
+        	}
+        }
+
+        if ($wallet_id === '') {
+        	return $gateway_details;
+        }
+
+        $wallet_details = $this->getGatewayDetailsByIdentifier($wallet_id);
+        $wallet_name = $wallet_id;
+
+        if (is_array($wallet_details) && isset($wallet_details['description']) && $wallet_details['description'] !== '') {
+        	$wallet_name = (string)$wallet_details['description'];
+        }
+
+        $instrument_name = $gateway_details['description'] ?? $gateway_id;
+
+        if (strcasecmp($wallet_id, $gateway_id) !== 0) {
+        	$gateway_details['description'] = $wallet_name . ' (' . $instrument_name . ')';
+        } else {
+        	$gateway_details['description'] = $wallet_name;
+        }
+
+        if (is_array($wallet_details)) {
+        	if (isset($wallet_details['route'])) {
+        		$gateway_details['route'] = $wallet_details['route'];
+        	}
+
+        	if (isset($wallet_details['code'])) {
+        		$gateway_details['code'] = $wallet_details['code'];
+        	}
+
+        	if (isset($wallet_details['id'])) {
+        		$gateway_details['id'] = $wallet_details['id'];
+        	}
+        }
+
+        return $gateway_details;
+    }
+
+    /**
+     * Resolves gateway details by ID or code in a case-insensitive way.
+     *
+     * @param string $identifier
+     *
+     * @return bool|array
+     */
+    private function getGatewayDetailsByIdentifier($identifier) {
+        $identifier = strtoupper(trim((string)$identifier));
+
+        if ($identifier === '') {
+            return false;
+        }
+
+        $gateways = $this->getCachedGateways();
+
+        foreach ($gateways as $gateway) {
+            $gateway_id = strtoupper((string)($gateway['id'] ?? ''));
+            $gateway_code = strtoupper((string)($gateway['code'] ?? ''));
+            if ($gateway_id === $identifier || $gateway_code === $identifier) {
+                return $gateway;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Returns gateways cached during the request lifecycle.
+     *
+     * @return array
+     */
+    private function getCachedGateways() {
+        if (is_array($this->cached_gateways)) {
+            return $this->cached_gateways;
+        }
+
+        $gateways = $this->multisafepay->getGateways();
+
+        if (!is_array($gateways)) {
+            $gateways = array();
+        }
+
+        $this->cached_gateways = $gateways;
+
+        return $this->cached_gateways;
+    }
+
+    /**
+     * Normalizes payment route/code values for strict gateway route comparison.
+     *
+     * @param string $value
+     *
+     * @return string
+     */
+    private function normalizePaymentRoute($value) {
+        $normalized = (string)$value;
+
+        if (strpos($normalized, '.') !== false) {
+            $parts = explode('.', $normalized, 2);
+            $normalized = $parts[0];
+        }
+
+        return preg_replace('#^(extension/)?payment/#', '', $normalized);
+    }
+
+    /**
+     * Infers a readable payment method name from the stored payment code.
+     *
+     * @param string $payment_code
+     *
+     * @return string
+     */
+    private function inferPaymentMethodNameFromCode($payment_code) {
+        $payment_code = (string)$payment_code;
+
+        if ($payment_code === '') {
+            return 'Unknown';
+        }
+
+        if (strpos($payment_code, '.') !== false) {
+            $code_parts = explode('.', $payment_code, 2);
+            if (!empty($code_parts[1])) {
+                return ucfirst($code_parts[1]);
+            }
+        }
+
+        $path_parts = explode('/', $payment_code);
+        $last_segment = end($path_parts);
+
+        if ($last_segment !== false && $last_segment !== '') {
+            return ucfirst($last_segment);
+        }
+
+        return 'Unknown';
+    }
+
 	/**
 	 * Process POST and GET notifications.
 	 *
@@ -783,9 +947,7 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
 
 	    $current_order_status = $order_info['order_status_id'];
 	    $psp_id = $transaction->getTransactionId();
-	    $payment_details = $transaction->getPaymentDetails();
-	    $gateway_id = $payment_details->getType();
-	    $gateway_details = $this->multisafepay->getGatewayById($gateway_id);
+        $gateway_details = $this->getCallbackGatewayDetails($transaction);
 	    $status = $transaction->getStatus();
 
 	    switch ($status) {
@@ -830,12 +992,27 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
 			    break;
 	    }
 
-	    if($gateway_details && $gateway_details['route'] != $order_info['payment_code']) {
-		    $this->log->write('Callback received with a different payment method for ' . $order_id . ' on ' . $timestamp . ' with status: ' . $status . ', and PSP ID: ' . $psp_id . '. and payment method pass from ' . $order_info['payment_method'] . ' to '. $gateway_details['description'] .'.');
-		    $this->{$this->model_call}->editOrderPaymentMethod($order_id, $gateway_details);
-	    }
+        if ($gateway_details && isset($gateway_details['route'])) {
+        	$order_payment_code = (string)$order_info['payment_code'];
+        	$order_payment_name = (string)($order_info['payment_method'] ?? '');
+        	$new_payment_name = (string)($gateway_details['description'] ?? '');
 
-	    if(!$gateway_details) {
+        	$stored_route = $this->normalizePaymentRoute($order_payment_code);
+        	$gateway_route = $this->normalizePaymentRoute((string)$gateway_details['route']);
+        	$route_changed = ($stored_route !== $gateway_route);
+        	$name_changed = ($new_payment_name !== '') && ($order_payment_name !== $new_payment_name);
+
+        	if ($route_changed || $name_changed) {
+                // If the current payment name is empty, infer it from the payment code as a fallback.
+                if (empty($order_payment_name)) {
+                    $order_payment_name = $this->inferPaymentMethodNameFromCode($order_payment_code);
+                }
+                $this->log->write('Callback received with a different payment method for Order ID ' . $order_id . ' on ' . $timestamp . ' with Status: ' . $status . ', and PSP ID: ' . $psp_id . '; payment method changed from ' . $order_payment_name . ' to ' . $gateway_details['description'] . '.');
+                $this->{$this->model_call}->editOrderPaymentMethod($order_id, $gateway_details);
+        	}
+        }
+
+	    if (!$gateway_details) {
 		    $this->log->write('Callback received with a non registered payment method for ' . $order_id . ' on ' . $timestamp . ' with status: ' . $status . ', and PSP ID: ' . $psp_id );
 	    }
 
@@ -844,13 +1021,13 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
 			    $this->log->write('Callback received for Order ID ' . $order_id . ' on ' . $timestamp . ' with status: ' . $status . ', and PSP ID: ' . $psp_id . '.');
 		    }
 		    $comment = '';
-		    if($current_order_status != 0) {
+		    if ($current_order_status != 0) {
 			    $comment .= sprintf($this->language->get('text_comment_callback'), $order_id, $timestamp, $status, $psp_id);
 		    }
 		    $this->model_checkout_order->addOrderHistory($order_id, $order_status_id, $comment, true);
 	    }
 
-        // If $order_status_id is 0, it means do nothing. Callback will not trigger order status change
+        // If $order_status_id is 0, it means do nothing. Callback will not trigger the order status change
 	    if ($order_status_id == '0' && $order_status_id != $current_order_status && $this->config->get($this->key_prefix . 'multisafepay_debug_mode')) {
 		    $comment = sprintf($this->language->get('text_comment_callback'), $order_id, $timestamp, $status, $psp_id);
 		    $this->model_checkout_order->addOrderHistory($order_id, $current_order_status, $comment, false);
@@ -859,7 +1036,6 @@ class ControllerExtensionPaymentMultiSafePay extends Controller {
 
 	    $this->response->addHeader('Content-type: text/plain');
 	    $this->response->setOutput('OK');
-
     }
 
 	/**

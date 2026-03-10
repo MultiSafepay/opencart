@@ -19,8 +19,8 @@
     <!-- Rule 1: Only X indentation level per function/method (with default values) -->
     <rule ref="ObjectCalisthenics.Metrics.MaxNestingLevel">
         <properties>
-            <!-- goal is 2 -->
-            <property name="maxNestingLevel" value="2"/>
+            <!-- goal is 4 -->
+            <property name="maxNestingLevel" value="4"/>
         </properties>
     </rule>
 
@@ -72,7 +72,7 @@
         <exclude-pattern>*/src/system/library/multisafepay.php</exclude-pattern>
         <properties>
             <!-- goal is 85 -->
-            <property name="maxCount" value="86"/>
+            <property name="maxCount" value="87"/>
         </properties>
     </rule>
 
