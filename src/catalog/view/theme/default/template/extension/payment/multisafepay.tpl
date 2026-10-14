@@ -136,18 +136,6 @@
             </div>
     </div>
 </form>
-<?php if($gateway === 'APPLEPAY') { ?>
-    <script type="text/javascript"><!--
-        $( document ).ready(function() {
-            if (window.ApplePaySession && ApplePaySession.canMakePayments()) {
-                $('#button-confirm').prop('disabled', false);
-            } else {
-                $('#multisafepay-form').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> <?php echo $text_error_apple_pay; ?></div>');
-                $('#button-confirm').prop('disabled', true);
-            }
-        });
-        //--></script>
-<?php } ?>
 <?php if($gateway === 'GOOGLEPAY') { ?>
     <script type="text/javascript"><!--
         var paymentsClient = null;

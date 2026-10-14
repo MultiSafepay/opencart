@@ -87,7 +87,6 @@ $_['text_title_yourgift']                        = 'YourGift';
 $_['text_comment_callback']                      = 'Callback de MultiSafepay para el pedido %s en %s con estado: %s (PSP ID: %s).';
 $_['text_error']                                 = 'No se puede procesar el pago, se ha producido un error. Intente nuevamente, si el error persiste, comuníquese con el comercio';
 $_['text_error_on_submit']                       = 'Por favor, revise cuidadosamente el formulario de pago buscando errores';
-$_['text_error_apple_pay']                       = 'Apple Pay no está disponible para este dispositivo. Por favor, regrese y seleccione otro método de pago';
 $_['text_error_google_pay']                      = 'Google Pay no está disponible para este dispositivo. Por favor, regrese y seleccione otro método de pago';
 $_['text_error_empty_gender']                    = 'El género es un campo obligatorio';
 $_['text_error_empty_date_of_birth']             = 'La fecha de nacimiento es un campo obligatorio.';

@@ -125,21 +125,6 @@
             </div>
     </div>
 </form>
-<?php if($gateway === 'APPLEPAY') { ?>
-    <script type="text/javascript"><!--
-        $( document ).ready(function() {
-            if (window.ApplePaySession && ApplePaySession.canMakePayments()) {
-                $('#quick-checkout-button-confirm').prop('disabled', false);
-            } else {
-                $('#multisafepay-form').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> <?php echo $text_error_apple_pay; ?></div>');
-                $('#quick-checkout-button-confirm').prop('disabled', true);
-                setTimeout(function () {
-                    $('#quick-checkout-button-confirm').prop('disabled', true);
-                }, 800);
-            }
-        });
-        //--></script>
-<?php } ?>
 <?php if(isset($fields['birthday']) && isset($datepicker)) { ?>
     <script type="text/javascript"><!--
         $('.date').datetimepicker({

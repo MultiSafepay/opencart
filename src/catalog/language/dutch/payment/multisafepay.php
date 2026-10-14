@@ -87,7 +87,6 @@ $_['text_title_yourgift']                        = 'YourGift';
 $_['text_comment_callback']                      = 'Notificatie van MultiSafepay voor Order ID %s op %s met status: %s (PSP ID: %s).';
 $_['text_error']                                 = 'Als de betaling niet kan worden verwerkt, is er een fout opgetreden. Probeer het opnieuw, als de fout blijft bestaan, neem dan contact op met de webshop.';
 $_['text_error_on_submit']                       = 'Controleer het betalingsformulier zorgvuldig op fouten.';
-$_['text_error_apple_pay']                       = 'Apple Pay is niet beschikbaar voor dit apparaat. Ga terug en selecteer een andere betaalmethode';
 $_['text_error_google_pay']                      = 'Google Pay is niet beschikbaar voor dit apparaat. Ga terug en selecteer een andere betaalmethode';
 $_['text_error_empty_gender']                    = 'Geslacht is een verplicht veld';
 $_['text_error_empty_date_of_birth']             = 'Geboortedatum is een verplicht veld';

@@ -20,7 +20,6 @@ src/catalog/language/nl-nl/extension/payment/multisafepay.php catalog/language/n
 src/catalog/model/extension/payment/multisafepay.php catalog/model/extension/payment/multisafepay.php
 src/catalog/view/theme/default/template/extension/payment/multisafepay.twig catalog/view/theme/default/template/extension/payment/multisafepay.twig
 src/catalog/view/javascript/multisafepay/multisafepay.js catalog/view/javascript/multisafepay/multisafepay.js
-src/catalog/view/javascript/multisafepay/applepay.js catalog/view/javascript/multisafepay/applepay.js
 src/catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css
 src/catalog/view/javascript/multisafepay/select2.min.js catalog/view/javascript/multisafepay/select2.min.js
 src/catalog/view/theme/default/stylesheet/multisafepay/select2.min.css catalog/view/theme/default/stylesheet/multisafepay/select2.min.css
@@ -56,7 +55,6 @@ src/admin/controller/startup/test-startup-3-0.php admin/controller/startup/test_
 # src/catalog/model/extension/payment/multisafepay.php catalog/model/extension/payment/multisafepay.php
 # src/catalog/view/theme/default/template/extension/payment/multisafepay.tpl catalog/view/theme/default/template/extension/payment/multisafepay.tpl
 # src/catalog/view/javascript/multisafepay/multisafepay.js catalog/view/javascript/multisafepay/multisafepay.js
-# src/catalog/view/javascript/multisafepay/applepay.js catalog/view/javascript/multisafepay/applepay.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css
 # src/catalog/view/javascript/multisafepay/select2.min.js catalog/view/javascript/multisafepay/select2.min.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/select2.min.css catalog/view/theme/default/stylesheet/multisafepay/select2.min.css
@@ -92,7 +90,6 @@ src/admin/controller/startup/test-startup-3-0.php admin/controller/startup/test_
 # src/catalog/model/payment/multisafepay.php catalog/model/payment/multisafepay.php
 # src/catalog/view/theme/default/template/payment/multisafepay.tpl catalog/view/theme/default/template/payment/multisafepay.tpl
 # src/catalog/view/javascript/multisafepay/multisafepay.js catalog/view/javascript/multisafepay/multisafepay.js
-# src/catalog/view/javascript/multisafepay/applepay.js catalog/view/javascript/multisafepay/applepay.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css
 # src/catalog/view/javascript/multisafepay/select2.min.js catalog/view/javascript/multisafepay/select2.min.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/select2.min.css catalog/view/theme/default/stylesheet/multisafepay/select2.min.css
@@ -129,7 +126,6 @@ src/admin/controller/startup/test-startup-3-0.php admin/controller/startup/test_
 # src/catalog/model/payment/multisafepay.php catalog/model/payment/multisafepay.php
 # src/catalog/view/theme/default/template/payment/multisafepay.tpl catalog/view/theme/default/template/payment/multisafepay.tpl
 # src/catalog/view/javascript/multisafepay/multisafepay.js catalog/view/javascript/multisafepay/multisafepay.js
-# src/catalog/view/javascript/multisafepay/applepay.js catalog/view/javascript/multisafepay/applepay.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css
 # src/catalog/view/javascript/multisafepay/select2.min.js catalog/view/javascript/multisafepay/select2.min.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/select2.min.css catalog/view/theme/default/stylesheet/multisafepay/select2.min.css
@@ -168,7 +164,6 @@ src/admin/controller/startup/test-startup-3-0.php admin/controller/startup/test_
 # src/catalog/model/payment/multisafepay.php catalog/model/payment/multisafepay.php
 # src/catalog/view/theme/default/template/payment/multisafepay.tpl catalog/view/theme/default/template/payment/multisafepay.tpl
 # src/catalog/view/javascript/multisafepay/multisafepay.js catalog/view/javascript/multisafepay/multisafepay.js
-# src/catalog/view/javascript/multisafepay/applepay.js catalog/view/javascript/multisafepay/applepay.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css catalog/view/theme/default/stylesheet/multisafepay/multisafepay.css
 # src/catalog/view/javascript/multisafepay/select2.min.js catalog/view/javascript/multisafepay/select2.min.js
 # src/catalog/view/theme/default/stylesheet/multisafepay/select2.min.css catalog/view/theme/default/stylesheet/multisafepay/select2.min.css

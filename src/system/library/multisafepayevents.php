@@ -969,9 +969,6 @@ class Multisafepayevents {
             if ($this->config->get($this->key_prefix . 'multisafepay_googlepay_status')) {
                 $this->document->addScript('https://pay.google.com/gp/p/js/pay.js', $js_position);
             }
-            if ($this->config->get($this->key_prefix . 'multisafepay_applepay_status')) {
-                $this->document->addScript('catalog/view/javascript/multisafepay/applepay.js', $js_position);
-            }
             $args['scripts'] = $this->document->getScripts($js_position);
         }
         return $args;
