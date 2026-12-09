@@ -63,7 +63,7 @@ class Multisafepay {
      *
      */
     public function getPluginVersion() {
-        $plugin_version = '3.24.0';
+        $plugin_version = '3.24.1';
         return $plugin_version;
     }
 

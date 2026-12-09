@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ***
 
+## 3.24.1
+Release date: December, 9th 2026
+
+### Changed
++ DAVAMS-1066: Rebrand Billink logo
++ DAVAMS-1052: Remove Apple Pay device compatibility check (#317)
++ DAVAMS-954: Rebranding: iDEAL - Wero and in3 (#315)
+
+### Fixed
++ DAVAMS-984: Incorrect payment method shown for Apple Pay and Google Pay orders (#316)
+
 ## 3.24.0
 Release date: January, 23rd 2026
 

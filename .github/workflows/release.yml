@@ -8,6 +8,9 @@ jobs:
   build:
     name: Upload Release Asset OC 3.0
     runs-on: ubuntu-latest
+    env:
+      # Build-only: allow resolving dev deps (phpunit 7) flagged by security advisories
+      COMPOSER_NO_SECURITY_BLOCKING: 1
     steps:
       - name: Install Hub
         run: |
