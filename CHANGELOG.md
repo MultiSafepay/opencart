@@ -11,11 +11,11 @@ Release date: December, 9th 2026
 
 ### Changed
 + DAVAMS-1066: Rebrand Billink logo
-+ DAVAMS-1052: Remove Apple Pay device compatibility check (#317)
-+ DAVAMS-954: Rebranding: iDEAL - Wero and in3 (#315)
++ DAVAMS-1052: Remove Apple Pay device compatibility check
++ DAVAMS-954: Rebranding: iDEAL - Wero and in3
 
 ### Fixed
-+ DAVAMS-984: Incorrect payment method shown for Apple Pay and Google Pay orders (#316)
++ DAVAMS-984: Incorrect payment method shown for Apple Pay and Google Pay orders
 
 ## 3.24.0
 Release date: January, 23rd 2026
